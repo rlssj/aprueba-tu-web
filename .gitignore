@@ -1,0 +1,11 @@
+node_modules/
+.wrangler/
+.dev.vars*
+.env*
+.taste-skill/
+.DS_Store
+# Originales de las imágenes (la versión publicada está en public/img)
+assets/*.jpg
+# Notas por empresa: se publica solo el resumen agregado
+datos/*-resultados.json
+graphify-out/

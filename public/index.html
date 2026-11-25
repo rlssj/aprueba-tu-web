@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aprueba tu web · nota de seguridad en 5 segundos</title>
+<meta name="description" content="Escribe la dirección de cualquier web y te decimos qué nota saca en seguridad, del Insuficiente al Sobresaliente, con la línea exacta que le falta.">
+<meta property="og:title" content="¿Tu web aprueba en seguridad?">
+<meta property="og:description" content="Nota sobre 10 de las cabeceras de seguridad de cualquier web, con cómo arreglar cada fallo. Gratis y open source.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/og.png">
+<meta name="theme-color" content="#dfdedb">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fuentes/libre-franklin-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/estilos.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+
+<header class="barra" id="barra">
+  <a class="marca" href="/">Aprueba tu web</a>
+  <nav aria-label="Secciones">
+    <a href="#como">Cómo funciona</a>
+    <a href="#ibex">El IBEX 35</a>
+    <a href="#preguntas">Preguntas</a>
+    <a href="https://github.com/rlssj/aprueba-tu-web">Código</a>
+  </nav>
+  <a class="boton boton-barra" href="#analizar">Poner nota</a>
+</header>
+
+<main>
+  <section class="hero" data-tema="claro" aria-labelledby="titulo">
+    <div class="hero-papel">
+      <h1 id="titulo" class="titular">
+        <span class="linea">Tu web</span>
+        <span class="linea">saca un <span class="hueco" id="hueco" aria-live="polite"><span class="hueco-nota" id="hueco-nota">10</span></span></span>
+      </h1>
+      <p class="hueco-pie" id="hueco-pie">Esa es la nota de esta página. ¿Y la tuya?</p>
+    </div>
+
+    <div class="hero-campo" data-tema="azul" id="analizar">
+      <p class="entradilla">Escribe la dirección de cualquier web y en cinco segundos te decimos qué nota saca en seguridad, qué le falta y la línea exacta para arreglarlo.</p>
+
+      <form class="formulario" id="formulario" action="/" method="get" novalidate>
+        <label for="url" class="formulario-etiqueta">Dirección de la web</label>
+        <div class="formulario-fila">
+          <input id="url" name="url" type="text" inputmode="url" autocomplete="url" spellcheck="false"
+                 placeholder="ejemplo.com" maxlength="2048" required>
+          <button class="boton boton-claro" type="submit" id="enviar">Poner nota</button>
+        </div>
+        <p class="formulario-aviso" id="aviso" role="status" aria-live="polite"></p>
+      </form>
+
+      <article class="boletin" id="boletin" aria-label="Boletín de notas" hidden>
+        <header class="boletin-cabeza">
+          <div>
+            <p class="boletin-host" id="b-host"></p>
+            <p class="boletin-fecha" id="b-fecha"></p>
+          </div>
+          <div class="boletin-nota">
+            <span class="boletin-numero" id="b-nota"></span>
+            <span class="boletin-calificacion" id="b-calificacion"></span>
+          </div>
+        </header>
+        <table class="boletin-tabla">
+          <caption class="oculto">Nota por cabecera de seguridad</caption>
+          <thead><tr><th scope="col">Asignatura</th><th scope="col">Nota</th><th scope="col">Qué pasa y cómo subirla</th></tr></thead>
+          <tbody id="b-filas"></tbody>
+        </table>
+        <footer class="boletin-pie">
+          <button class="boton boton-tinta" type="button" id="copiar">Copiar mi nota</button>
+          <a class="enlace" id="b-enlace" href="/">Enlace a este boletín</a>
+        </footer>
+      </article>
+    </div>
+  </section>
+
+  <section class="como" id="como" data-tema="claro" aria-labelledby="como-1">
+    <div class="escalera">
+    <ol class="escalera-pasos" role="list">
+      <li><h2 id="como-1" class="escalon">Primero escribes la dirección.</h2>
+        <p>Basta con el dominio: ejemplo.com. Si solo responde con www, lo probamos también.</p></li>
+      <li><h3 class="escalon">Luego pedimos la portada.</h3>
+        <p>Una sola petición, como hace tu navegador. Antes comprobamos el DNS para no tocar nunca una red interna.</p></li>
+      <li><h3 class="escalon">Leemos nueve cabeceras.</h3>
+        <p>HTTPS, HSTS, CSP, clickjacking, nosniff, Referrer-Policy, Permissions-Policy, cookies y versiones a la vista.</p></li>
+      <li><h3 class="escalon escalon-final">Y te ponemos nota.</h3>
+        <p>Sobre 10, como en el instituto, con la línea que tienes que añadir para aprobar cada asignatura.</p></li>
+    </ol>
+    <figure class="archivo">
+      <img src="/img/boletin-1911.jpg" width="1200" height="866" alt="Boletín de notas impreso de 1911, papel amarillento doblado en cuatro, con el nombre del alumno escrito a pluma y una tabla de calificaciones del 1 al 5" loading="lazy" decoding="async">
+      <figcaption>Boletín de un instituto de Varsovia, curso 1910-11. Ya entonces se aprobaba con una tabla y un número.</figcaption>
+    </figure>
+    </div>
+  </section>
+
+  <section class="ibex" id="ibex" data-tema="azul" aria-labelledby="ibex-titulo">
+    <div class="ibex-texto">
+      <h2 id="ibex-titulo" class="ibex-titulo"><span class="suave">El IBEX 35</span> saca un 6,3</h2>
+      <p>Pasamos el examen a las portadas de las empresas del IBEX 35 el 25 de noviembre de 2026. Respondieron 34; una rechazó la conexión por un certificado mal instalado.</p>
+      <p>La mayoría aprueba con lo básico (HTTPS y HSTS) y suspende la cabecera que más frena un ataque XSS.</p>
+      <p><a class="enlace" href="https://github.com/rlssj/aprueba-tu-web/blob/main/datos/ibex35-resumen.json">Ver los datos</a></p>
+    </div>
+    <dl class="libro">
+      <div class="libro-fila"><dt class="cifra"><span class="entero">6</span><span class="decimal">,3</span></dt><dd>nota media de las 34 webs</dd></div>
+      <div class="libro-fila"><dt class="cifra"><span class="entero">33</span><span class="decimal"></span></dt><dd>de 34 no tienen una CSP que bloquee scripts inyectados</dd></div>
+      <div class="libro-fila"><dt class="cifra"><span class="entero">30</span><span class="decimal"></span></dt><dd>de 34 dejan sin limitar cámara, micrófono y ubicación</dd></div>
+      <div class="libro-fila"><dt class="cifra"><span class="entero">8</span><span class="decimal"></span></dt><dd>suspenden, con notas desde un 2,5</dd></div>
+      <div class="libro-fila"><dt class="cifra"><span class="entero">2</span><span class="decimal"></span></dt><dd>sacan sobresaliente, y ninguna llega al 10</dd></div>
+    </dl>
+    <figure class="acta" data-ui>
+      <figcaption class="acta-pie">Las 34 notas, de la más baja a la más alta. En rojo, los suspensos.</figcaption>
+      <ol class="acta-rejilla" aria-label="Notas del IBEX 35 ordenadas">
+        <li class="acta-celda acta-suspenso">2,5</li>
+        <li class="acta-celda acta-suspenso">3</li>
+        <li class="acta-celda acta-suspenso">4</li>
+        <li class="acta-celda acta-suspenso">4,3</li>
+        <li class="acta-celda acta-suspenso">4,3</li>
+        <li class="acta-celda acta-suspenso">4,5</li>
+        <li class="acta-celda acta-suspenso">4,6</li>
+        <li class="acta-celda acta-suspenso">4,7</li>
+        <li class="acta-celda">5</li>
+        <li class="acta-celda">5,2</li>
+        <li class="acta-celda">5,5</li>
+        <li class="acta-celda">5,7</li>
+        <li class="acta-celda">5,9</li>
+        <li class="acta-celda">6</li>
+        <li class="acta-celda">6,2</li>
+        <li class="acta-celda">6,3</li>
+        <li class="acta-celda">6,5</li>
+        <li class="acta-celda">6,5</li>
+        <li class="acta-celda">6,5</li>
+        <li class="acta-celda">6,5</li>
+        <li class="acta-celda">7</li>
+        <li class="acta-celda">7</li>
+        <li class="acta-celda">7</li>
+        <li class="acta-celda">7,2</li>
+        <li class="acta-celda">7,5</li>
+        <li class="acta-celda">7,5</li>
+        <li class="acta-celda">7,7</li>
+        <li class="acta-celda">8</li>
+        <li class="acta-celda">8</li>
+        <li class="acta-celda">8,5</li>
+        <li class="acta-celda">8,5</li>
+        <li class="acta-celda">8,5</li>
+        <li class="acta-celda">9</li>
+        <li class="acta-celda">9</li>
+      </ol>
+    </figure>
+  </section>
+
+  <section class="cabeceras" data-tema="claro" aria-labelledby="cab-titulo">
+    <div class="cabeceras-texto">
+      <h2 id="cab-titulo" class="seccion-titulo">Un 10 son seis líneas</h2>
+      <p>Casi todo el examen se aprueba en la configuración del servidor, sin tocar el código de la web. A la izquierda, lo que devuelve una web que suspende; a la derecha, lo que devuelve esta.</p>
+      <p>En Nginx van con <code>add_header</code>, en Apache con <code>Header set</code> y en Cloudflare con una regla de transformación.</p>
+    </div>
+    <div class="respuestas">
+    <figure class="respuesta-figura">
+      <figcaption>Una respuesta típica que suspende: 2,5</figcaption>
+      <pre class="respuesta respuesta-mala" data-ui aria-label="Cabeceras de una web que suspende"><code>HTTP/1.1 200 OK
+<b>server:</b> Apache/2.4.41 (Ubuntu)
+<b>x-powered-by:</b> PHP/7.4.3
+<b>set-cookie:</b> PHPSESSID=8f2c41; path=/
+<b>content-type:</b> text/html; charset=UTF-8</code></pre>
+    </figure>
+    <figure class="respuesta-figura">
+      <figcaption>La de esta página: 10</figcaption>
+    <pre class="respuesta" data-ui aria-label="Cabeceras de esta página"><code>HTTP/2 200
+<b>strict-transport-security:</b> max-age=31536000; includeSubDomains
+<b>content-security-policy:</b> default-src 'self'; object-src 'none';
+  base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+<b>x-content-type-options:</b> nosniff
+<b>x-frame-options:</b> DENY
+<b>referrer-policy:</b> strict-origin-when-cross-origin
+<b>permissions-policy:</b> camera=(), microphone=(), geolocation=()</code></pre>
+    </figure>
+    </div>
+  </section>
+
+  <section class="preguntas" id="preguntas" data-tema="claro" aria-labelledby="preg-titulo">
+    <h2 id="preg-titulo" class="preguntas-titulo">Lo que suele preguntarse</h2>
+    <div class="preguntas-lista">
+      <details><summary>¿Es legal analizar una web que no es mía?</summary>
+        <p>Sí. Hacemos lo mismo que un navegador al abrir la portada: una petición normal y leer las cabeceras que el servidor enseña a todo el mundo. No probamos ataques ni escaneamos puertos.</p></details>
+      <details><summary>¿Un 10 significa que mi web es segura?</summary>
+        <p>No. Medimos la primera capa, la configuración. Una web con un 10 puede tener una inyección SQL; una con un 3 suele tener deberes fáciles sin hacer. Es un punto de partida, no una auditoría.</p></details>
+      <details><summary>¿Guardáis las webs que analizo?</summary>
+        <p>El resultado se guarda diez minutos en caché para no saturar la web analizada. No guardamos tu IP, no hay cuentas ni cookies, y esta página no carga nada de terceros.</p></details>
+      <details><summary>¿Por qué la CSP vale dos puntos?</summary>
+        <p>Porque es la que frena un XSS: aunque alguien consiga colar un script, el navegador se niega a ejecutarlo si no viene de un origen permitido. Una CSP con 'unsafe-inline' se queda en un punto.</p></details>
+      <details><summary>¿Cómo subo la nota?</summary>
+        <p>Cada asignatura suspendida trae la línea exacta que falta. Añádela en tu servidor o en tu CDN, vuelve a pasar el examen y mira cómo sube. En diez minutos se arregla casi todo.</p></details>
+      <details><summary>¿Puedo ver el código?</summary>
+        <p>Sí, es abierto con licencia MIT: un Worker de Cloudflare sin dependencias, con tests y el script con el que analizamos el IBEX 35.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer class="cierre" data-tema="oscuro">
+  <div class="cierre-arriba">
+    <div class="cierre-invitacion">
+      <p class="cierre-titulo">¿Sacas un 10? Demuéstralo.</p>
+      <a class="boton boton-claro" href="#analizar">Analizar mi web</a>
+    </div>
+    <ul class="cierre-enlaces">
+      <li><a class="enlace" href="https://github.com/rlssj/aprueba-tu-web">Código en GitHub</a></li>
+      <li><a class="enlace" href="https://github.com/rlssj/aprueba-tu-web/blob/main/datos/ibex35-resumen.json">Datos del IBEX 35</a></li>
+      <li><a class="enlace" href="https://developer.mozilla.org/es/docs/Web/HTTP/Headers">Las cabeceras en MDN</a></li>
+    </ul>
+  </div>
+  <div class="cierre-legal">
+    <span>Hecho por Raúl Gil · MIT · Foto del boletín de 1911: <a class="enlace" href="https://commons.wikimedia.org/w/index.php?curid=46949198">Happa, CC BY 3.0, vía Wikimedia Commons</a></span>
+    <span>Solo lee cabeceras públicas. No es una auditoría de seguridad.</span>
+  </div>
+  <p class="cierre-marca" aria-hidden="true">Aprueba</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "fecha": "2026-11-25",
+  "analizadas": 34,
+  "errores": 1,
+  "media": 6.3,
+  "suspenden": 24,
+  "sobresaliente": 6,
+  "porCalificacion": {
+    "Insuficiente": 8,
+    "Suficiente": 5,
+    "Bien": 7,
+    "Notable": 12,
+    "Sobresaliente": 2
+  },
+  "fallanPorCheck": {
+    "https": 18,
+    "hsts": 18,
+    "csp": 97,
+    "marcos": 24,
+    "nosniff": 26,
+    "referrer": 79,
+    "permisos": 88,
+    "cookies": 41,
+    "fugas": 12
+  }
+}
