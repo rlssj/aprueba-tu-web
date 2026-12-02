@@ -80,17 +80,17 @@ npm run dev       # http://localhost:8787
 npm run deploy    # publica en tu cuenta de Cloudflare
 ```
 
-## Qué aprendí
+## Limitaciones conocidas
 
-- Que un Worker no se puede pedir a sí mismo por la red: para que la web se pusiera nota tuve que resolver esas peticiones dentro del propio Worker.
-- Que algunos DNS geolocalizados no responden igual a todos los resolutores, así que el analizador pregunta a un segundo resolutor antes de dar un dominio por inexistente.
-- Que muchas webs grandes protegen la portada con un WAF que responde distinto a un bot que a un navegador, y que eso también cambia sus cabeceras.
+- Solo analiza la portada: la CSP y las cookies de las páginas internas pueden ser distintas.
+- Algunas webs grandes protegen la portada con un WAF que responde distinto a un bot que a un navegador, y eso también puede cambiar sus cabeceras.
+- Con DNS geolocalizados, no todos los resolutores responden igual; por eso el analizador pregunta a un segundo resolutor antes de dar un dominio por inexistente.
 
-## Qué mejoraría
+## Hoja de ruta
 
-- Comprobar la versión de TLS y la cadena de certificados.
-- Analizar también la CSP de las páginas internas, no solo la de la portada.
-- Un histórico para ver cómo evoluciona la nota de una web con el tiempo.
+- [ ] Comprobar la versión de TLS y la cadena de certificados.
+- [ ] Analizar también la CSP de las páginas internas.
+- [ ] Un histórico para ver cómo evoluciona la nota de una web con el tiempo.
 
 ## Créditos
 

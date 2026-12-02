@@ -3,7 +3,7 @@
 Gracias por echar una mano. Lo más útil ahora mismo:
 
 - **Webs que salen con una nota rara.** Abre un issue con la dirección, la nota que da y la que esperabas.
-- **Nuevas comprobaciones**, por ejemplo la versión de TLS o la CSP de páginas internas (ver "Qué mejoraría" en el README).
+- **Nuevas comprobaciones**, por ejemplo la versión de TLS o la CSP de páginas internas (ver la hoja de ruta del README).
 - **Textos.** Si una explicación o un "Cómo arreglarlo" no se entiende, cuéntalo.
 
 ## En local
