@@ -1,10 +1,28 @@
+<p align="center">
+  <a href="https://aprueba-tu-web.raulgil-dev.workers.dev"><img src="docs/banner.png" alt="Aprueba tu web: la nota de seguridad de cualquier web en cinco segundos" width="100%"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/rlssj/aprueba-tu-web/actions/workflows/tests.yml"><img src="https://img.shields.io/github/actions/workflow/status/rlssj/aprueba-tu-web/tests.yml?branch=main&style=flat-square&label=tests" alt="tests"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/rlssj/aprueba-tu-web?style=flat-square" alt="Licencia MIT"></a>
+  <img src="https://img.shields.io/badge/Cloudflare-Workers-F38020?style=flat-square&logo=cloudflare&logoColor=white" alt="Cloudflare Workers">
+  <img src="https://img.shields.io/badge/dependencias-0-2456d6?style=flat-square" alt="0 dependencias en producción">
+</p>
+
+<p align="center">
+  <a href="https://aprueba-tu-web.raulgil-dev.workers.dev"><b>Ponle nota a tu web</b></a> ·
+  <a href="#qué-mira">Qué mira</a> ·
+  <a href="#el-ibex-35-saca-un-63">El IBEX 35</a> ·
+  <a href="README.en.md">English</a>
+</p>
+
 # Aprueba tu web
 
-Pon nota a la seguridad de cualquier web en cinco segundos. Escribes la dirección y te devuelve un boletín de notas sobre 10, de Insuficiente a Sobresaliente, con la línea exacta que falta para aprobar cada asignatura.
+Pon nota a la seguridad de cualquier web en cinco segundos. Escribes la dirección y te devuelve un boletín de notas sobre 10, de Insuficiente a Sobresaliente, con la línea exacta que falta para aprobar cada asignatura. Sin registro, sin cookies y sin guardar tu IP.
 
-**Pruébalo:** https://aprueba-tu-web.raulgil-dev.workers.dev
-
-![Boletín de notas de github.com: 9,4, Sobresaliente](docs/captura.png)
+<p align="center">
+  <img src="docs/demo.gif" alt="Demo: se escribe example.com, saca un 2,5 y se abre cómo arreglar la Content-Security-Policy" width="100%">
+</p>
 
 ## Qué mira
 
@@ -78,4 +96,6 @@ npm run deploy    # publica en tu cuenta de Cloudflare
 
 Foto del boletín de 1911: "Tomasz Piskorski school report card in 1911", de Happa, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), vía [Wikimedia Commons](https://commons.wikimedia.org/w/index.php?curid=46949198).
 
-Licencia MIT.
+Licencia MIT. Si encuentras un fallo de seguridad en el propio analizador, mira [SECURITY.md](SECURITY.md); para todo lo demás, [CONTRIBUTING.md](CONTRIBUTING.md).
+
+Si te ha servido para subir la nota de tu web, una ⭐ ayuda a que lo encuentre más gente.

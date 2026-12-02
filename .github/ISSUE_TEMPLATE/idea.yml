@@ -1,0 +1,14 @@
+name: Idea o nueva comprobación
+description: Algo que te gustaría que mirase o hiciese
+labels: ["idea"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Qué propones
+    validations:
+      required: true
+  - type: textarea
+    id: porque
+    attributes:
+      label: Por qué ayudaría

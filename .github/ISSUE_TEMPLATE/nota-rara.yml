@@ -1,0 +1,23 @@
+name: Una web sale con una nota rara
+description: La nota o una asignatura no cuadra con lo que tiene la web
+labels: ["nota rara"]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: Dirección de la web
+      placeholder: ejemplo.com
+    validations:
+      required: true
+  - type: input
+    id: nota
+    attributes:
+      label: Nota que da y nota que esperabas
+      placeholder: "Da un 4,5, debería ser un 8 porque tiene HSTS"
+    validations:
+      required: true
+  - type: textarea
+    id: detalle
+    attributes:
+      label: Qué asignatura falla y por qué
+      description: Si puedes, pega las cabeceras (curl -sI https://ejemplo.com).
